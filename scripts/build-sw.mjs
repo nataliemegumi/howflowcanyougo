@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 const dist = new URL('../dist/', import.meta.url);
-const skip = /(^sw\.js|^share\.jpg|\.woff)$/;
+const skip = /(^sw\.js|^404\.html|^share\.jpg|\.woff)$/;
 
 const files = (await readdir(dist, { recursive: true, withFileTypes: true }))
   .filter((entry) => entry.isFile())

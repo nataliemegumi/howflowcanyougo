@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | How Flow Can You Go</title>
+  <meta name="theme-color" content="#f8f4ea">
+  <!-- This page can appear at any address, so its styles are kept inside it. -->
+  <style>
+    body {
+      display: grid;
+      place-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.5rem;
+      box-sizing: border-box;
+      color: #27302a;
+      background: #f8f4ea;
+      font: 1.125rem/1.65 system-ui, sans-serif;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      color: #35493a;
+      font: 400 clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem)/1.1 Georgia, serif;
+    }
+    p { margin: 1rem 0 2rem; }
+    a {
+      justify-self: center;
+      padding: 0.75rem 1.5rem;
+      color: #f8f4ea;
+      background: #35493a;
+      border-radius: 2rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover { background: #27302a; }
+    a:focus-visible { outline: 3px solid #35493a; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main style="display: contents">
+    <h1>Page not found</h1>
+    <p>This page doesn’t exist or has moved.</p>
+    <a id="home" href="/">Go to the home page</a>
+  </main>
+  <script>
+    // On GitHub Pages the site is in a folder. On AWS it is at the top level.
+    if (location.hostname.endsWith('.github.io')) {
+      document.getElementById('home').href = '/howflowcanyougo/';
+    }
+  </script>
+</body>
+</html>
