@@ -86,7 +86,10 @@ resource "aws_cloudfront_distribution" "site" {
   }
 }
 
-# --- Permission: only this distribution may read the bucket ---
+# --- Permission: only this distribution may read the bucket, over HTTPS ---
+
+# Looks up the AWS account ID, so it isn't written in the code.
+data "aws_caller_identity" "current" {}
 
 data "aws_iam_policy_document" "site" {
   statement {
@@ -103,6 +106,34 @@ data "aws_iam_policy_document" "site" {
       test     = "StringEquals"
       variable = "AWS:SourceArn"
       values   = [aws_cloudfront_distribution.site.arn]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceAccount"
+      values   = [data.aws_caller_identity.current.account_id]
+    }
+  }
+
+  # A deny always wins over an allow, so this applies to everyone.
+  statement {
+    sid     = "DenyInsecureTransport"
+    effect  = "Deny"
+    actions = ["s3:*"]
+    resources = [
+      aws_s3_bucket.site.arn,
+      "${aws_s3_bucket.site.arn}/*",
+    ]
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+
+    condition {
+      test     = "Bool"
+      variable = "aws:SecureTransport"
+      values   = ["false"]
     }
   }
 }
