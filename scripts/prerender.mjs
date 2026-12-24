@@ -9,5 +9,11 @@ const html = await readFile(file, 'utf8');
 
 if (!html.includes(marker)) throw new Error(`${marker} is missing from dist/index.html`);
 
-await writeFile(file, html.replace(marker, () => render()));
+const page = html.replace(marker, () => render());
+
+// An address starting with "/" breaks when the site is in a folder, as on GitHub Pages.
+const broken = page.match(/(?:src|href)="\/[^"]*"/g);
+if (broken) throw new Error(`These addresses must be relative: ${broken.join(', ')}`);
+
+await writeFile(file, page);
 console.log('Prerendered dist/index.html');
