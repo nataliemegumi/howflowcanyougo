@@ -45,7 +45,16 @@ export const photos: { hero: Photo; portrait: Photo; gallery: Photo[] } = {
   ],
 };
 
-export const classes = [{ when: 'Sundays at 10:15 AM', where: 'Crunch Fitness' }];
+export const classes = [
+  {
+    name: 'Yoga Body Sculpt',
+    when: 'Sundays at 10:15 AM',
+    where: 'Crunch Fitness - Pleasant Hills',
+  },
+];
+
+// Studios where Natalie substitutes, so there is no fixed class time.
+export const subbing = [{ where: 'YogaSix South Hills' }];
 
 export const about =
   'Natalie is an RYT-200 yoga instructor with a passion for sharing the practice of yoga with others. A dedicated yogi for over 10 years, she believes yoga is a physical, mental and spiritual practice that uses movement and mindfulness to enable deep relaxation, meditation and awareness. Outside of yoga, Natalie thrives in the corporate world as a Software Engineering Manager.';
@@ -63,9 +72,4 @@ export const training: { title: string; from?: string; details: string }[] = [
     details: 'Focused on the anatomy and history of Yin Yoga.',
   },
   { title: 'American Red Cross', details: 'Adult First Aid, CPR and AED' },
-];
-
-export const experience = [
-  { place: 'YogaSix South Hills', dates: 'April 2025 to present' },
-  { place: 'Crunch Fitness', dates: 'July 2024 to present' },
 ];

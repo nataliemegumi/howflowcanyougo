@@ -1,4 +1,4 @@
-import { classes } from '../content';
+import { classes, site, subbing } from '../content';
 
 export function Schedule() {
   return (
@@ -6,10 +6,20 @@ export function Schedule() {
       <div className="wrap split">
         <h2 id="classes-heading">Classes</h2>
         <ul className="plain-list">
-          {classes.map(({ when, where }) => (
-            <li key={`${when} ${where}`}>
-              <h3>{when}</h3>
+          {classes.map(({ name, when, where }) => (
+            <li key={`${name} ${when}`}>
+              <h3>{name}</h3>
+              <p>{when}</p>
               <p>{where}</p>
+            </li>
+          ))}
+          {subbing.map(({ where }) => (
+            <li key={where}>
+              <h3>{where}</h3>
+              <p>Substitute teacher</p>
+              <p>
+                Stay tuned on <a href={site.instagram.url}>Instagram</a> for the monthly schedule.
+              </p>
             </li>
           ))}
         </ul>

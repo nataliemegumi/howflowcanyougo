@@ -4,7 +4,6 @@ const links = [
   { id: 'classes', label: 'Classes' },
   { id: 'about', label: 'About' },
   { id: 'training', label: 'Training' },
-  { id: 'experience', label: 'Experience' },
 ];
 
 export function Header() {

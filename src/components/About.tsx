@@ -3,12 +3,12 @@ import { about, photos } from '../content';
 export function About() {
   return (
     <section id="about" aria-labelledby="about-heading">
-      <div className="wrap split">
+      <div className="wrap split about">
         <div>
           <h2 id="about-heading">About</h2>
-          <img className="portrait" {...photos.portrait} loading="lazy" />
+          <p className="bio">{about}</p>
         </div>
-        <p className="bio">{about}</p>
+        <img className="portrait" {...photos.portrait} loading="lazy" />
       </div>
       <div className="wrap gallery">
         {photos.gallery.map((photo) => (

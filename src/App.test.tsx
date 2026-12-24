@@ -4,21 +4,21 @@ import { hydrateRoot } from 'react-dom/client';
 import { act } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { App } from './App';
-import { about, classes, experience, site, training } from './content';
+import { about, classes, site, subbing, training } from './content';
 import { render as renderToHtml } from './entry-server';
 
 afterEach(cleanup);
 
-test('shows the schedule, bio, training and experience', () => {
+test('shows the schedule, bio and training', () => {
   render(<App />);
   const expected = [
-    ...classes.map((c) => c.when),
+    ...classes.flatMap((c) => [c.name, c.when, c.where]),
+    ...subbing.map((s) => s.where),
     about,
     ...training.map((t) => t.title),
     ...training.map((t) => t.details),
-    ...experience.map((e) => e.dates),
   ];
-  for (const text of expected) expect(screen.getByText(text)).toBeTruthy();
+  for (const text of expected) expect(screen.getAllByText(text).length).toBeGreaterThan(0);
 });
 
 test('every menu link goes to a section on the page', () => {
