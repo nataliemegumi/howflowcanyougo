@@ -1,5 +1,4 @@
 import { photos, site } from '../content';
-import { HillsArt } from './HillsArt';
 
 export function Hero() {
   return (
@@ -15,7 +14,7 @@ export function Hero() {
         </p>
       </div>
       <div className="arch">
-        {photos.hero ? <img {...photos.hero} fetchPriority="high" /> : <HillsArt />}
+        <img {...photos.hero} fetchPriority="high" />
       </div>
     </div>
   );

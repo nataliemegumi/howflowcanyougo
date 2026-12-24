@@ -1,4 +1,8 @@
-// All the words on the site live here. Edit this file to update the page.
+// All the words and photos on the site are set here. Edit this file to update the page.
+import portrait from './photos/portrait.webp';
+import prayerHands from './photos/prayer-hands.webp';
+import studioBackbend from './photos/studio-backbend.webp';
+import woodsBackbend from './photos/woods-backbend.webp';
 
 export interface Photo {
   src: string;
@@ -9,7 +13,7 @@ export interface Photo {
 
 export const site = {
   name: 'How Flow Can You Go',
-  teacher: 'Natalie Gilbert',
+  teacher: 'Natalie',
   tagline: 'Pittsburgh Yoga Teacher',
   instagram: {
     handle: '@howflowcanyougo',
@@ -17,8 +21,29 @@ export const site = {
   },
 };
 
-// Put photos in src/photos, import them above, and add them here.
-export const photos: { hero?: Photo; portrait?: Photo } = {};
+export const photos: { hero: Photo; portrait: Photo; gallery: Photo[] } = {
+  hero: {
+    src: woodsBackbend,
+    alt: 'Natalie kneeling in a deep backbend on a wooden deck in the woods',
+    width: 1000,
+    height: 1250,
+  },
+  portrait: { src: portrait, alt: 'Natalie smiling', width: 800, height: 1000 },
+  gallery: [
+    {
+      src: prayerHands,
+      alt: 'Natalie with eyes closed and palms pressed together in front of her face',
+      width: 843,
+      height: 1054,
+    },
+    {
+      src: studioBackbend,
+      alt: 'Natalie in camel pose on a yoga mat in a sunlit studio',
+      width: 900,
+      height: 1125,
+    },
+  ],
+};
 
 export const classes = [{ when: 'Sundays at 10:15 AM', where: 'Crunch Fitness' }];
 
