@@ -118,8 +118,9 @@ main:focus {
 
 .site-name {
   color: var(--green);
-  font-family: var(--heading);
-  font-size: 1.375rem;
+  font-family: 'Instrument Serif', 'Times New Roman', serif;
+  font-size: 2rem;
+  line-height: 1.2;
 }
 
 nav ul {

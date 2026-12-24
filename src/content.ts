@@ -12,7 +12,6 @@ export interface Photo {
 }
 
 export const site = {
-  name: 'How Flow Can You Go',
   teacher: 'Natalie',
   tagline: 'Pittsburgh Yoga Teacher',
   instagram: {

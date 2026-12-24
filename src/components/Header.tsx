@@ -1,5 +1,3 @@
-import { site } from '../content';
-
 const links = [
   { id: 'classes', label: 'Classes' },
   { id: 'about', label: 'About' },
@@ -9,7 +7,9 @@ const links = [
 export function Header() {
   return (
     <header className="site-header wrap">
-      <p className="site-name">{site.name}</p>
+      <p className="site-name">
+        How <i>Flow</i> Can You Go
+      </p>
       <nav aria-label="Main">
         <ul>
           {links.map(({ id, label }) => (
