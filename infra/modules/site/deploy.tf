@@ -1,11 +1,5 @@
 # --- Deploy role: lets GitHub Actions update this site's files, and nothing else ---
 
-locals {
-  # GitHub's subject format for repos created after July 15, 2026. The numbers are
-  # permanent IDs, so a new repo that reuses this name can't get in.
-  github_subject = "repo:nataliemegumi@44064504/howflowcanyougo@1509385376:ref:refs/heads/main"
-}
-
 data "aws_iam_policy_document" "deploy_trust" {
   statement {
     actions = ["sts:AssumeRoleWithWebIdentity"]
@@ -25,7 +19,7 @@ data "aws_iam_policy_document" "deploy_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = [local.github_subject]
+      values   = [var.github_subject]
     }
   }
 }

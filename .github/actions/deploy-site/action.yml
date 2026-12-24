@@ -1,0 +1,31 @@
+name: Deploy site to S3
+description: Copies the finished build to one S3 bucket
+
+inputs:
+  bucket:
+    description: Bucket to update
+    required: true
+  role:
+    description: AWS role that may update it
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: site
+        path: dist
+    - uses: aws-actions/configure-aws-credentials@v6
+      with:
+        role-to-assume: ${{ inputs.role }}
+        aws-region: us-east-2
+        mask-aws-account-id: true
+    # New assets go up before the page that uses them, and old files are deleted last.
+    - shell: bash
+      env:
+        BUCKET: ${{ inputs.bucket }}
+      run: |
+        aws s3 sync dist/assets "s3://$BUCKET/assets" --cache-control "public,max-age=31536000,immutable"
+        aws s3 sync dist "s3://$BUCKET" --exclude "assets/*" --cache-control "no-cache"
+        aws s3 sync dist "s3://$BUCKET" --delete

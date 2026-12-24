@@ -8,9 +8,7 @@ resource "aws_s3_bucket" "site" {
   # Bucket names are globally unique, so AWS adds a random suffix.
   bucket_prefix = "${local.name}-"
 
-  # Lets "terraform destroy" delete a bucket that still has files in it.
-  # Handy for practice. Set to false for anything you can't afford to lose.
-  force_destroy = true
+  force_destroy = var.force_destroy
 }
 
 resource "aws_s3_bucket_public_access_block" "site" {

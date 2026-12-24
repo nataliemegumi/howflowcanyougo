@@ -49,28 +49,38 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  # Copies the same build to the private S3 bucket. Skipped until the repo variable SITE_BUCKET is set.
-  deploy-aws:
+  # Copies the same build to the private dev bucket.
+  deploy-dev:
     if: github.ref == 'refs/heads/main' && vars.SITE_BUCKET != ''
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       id-token: write
     concurrency:
-      group: aws
-    env:
-      BUCKET: ${{ vars.SITE_BUCKET }}
+      group: aws-dev
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/deploy-site
         with:
-          name: site
-          path: dist
-      - uses: aws-actions/configure-aws-credentials@v6
+          bucket: ${{ vars.SITE_BUCKET }}
+          role: ${{ secrets.AWS_ROLE_ARN }}
+
+  # Waits for approval, then copies the exact build that dev has to prod.
+  # AWS_ROLE_ARN here comes from the "production" environment, not the repo.
+  deploy-prod:
+    if: github.ref == 'refs/heads/main' && vars.PROD_SITE_BUCKET != ''
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: aws-prod
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/deploy-site
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: us-east-2
-          mask-aws-account-id: true
-      # New assets go up before the page that uses them, and old files are deleted last.
-      - run: aws s3 sync dist/assets "s3://$BUCKET/assets" --cache-control "public,max-age=31536000,immutable"
-      - run: aws s3 sync dist "s3://$BUCKET" --exclude "assets/*" --cache-control "no-cache"
-      - run: aws s3 sync dist "s3://$BUCKET" --delete
+          bucket: ${{ vars.PROD_SITE_BUCKET }}
+          role: ${{ secrets.AWS_ROLE_ARN }}
