@@ -1,6 +1,6 @@
 output "site_url" {
-  description = "Public address of the site."
-  value       = "https://${aws_cloudfront_distribution.site.domain_name}"
+  description = "Public address of the site. Empty until CloudFront is on."
+  value       = one([for d in aws_cloudfront_distribution.site : "https://${d.domain_name}"])
 }
 
 output "bucket_name" {
@@ -10,5 +10,5 @@ output "bucket_name" {
 
 output "distribution_id" {
   description = "Needed to clear the CloudFront cache after an upload."
-  value       = aws_cloudfront_distribution.site.id
+  value       = one(aws_cloudfront_distribution.site[*].id)
 }

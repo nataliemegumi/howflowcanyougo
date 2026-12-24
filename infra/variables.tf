@@ -15,3 +15,9 @@ variable "environment" {
   type        = string
   default     = "dev"
 }
+
+variable "cloudfront_enabled" {
+  description = "Set to true once AWS Support has verified the account for CloudFront."
+  type        = bool
+  default     = false
+}

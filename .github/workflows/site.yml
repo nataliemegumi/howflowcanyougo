@@ -26,6 +26,11 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist
 
   # Only main is published. Pull requests stop after the checks above.
   deploy:
@@ -43,3 +48,29 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Copies the same build to the private S3 bucket. Skipped until the repo variable SITE_BUCKET is set.
+  deploy-aws:
+    if: github.ref == 'refs/heads/main' && vars.SITE_BUCKET != ''
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    concurrency:
+      group: aws
+    env:
+      BUCKET: ${{ vars.SITE_BUCKET }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-2
+          mask-aws-account-id: true
+      # New assets go up before the page that uses them, and old files are deleted last.
+      - run: aws s3 sync dist/assets "s3://$BUCKET/assets" --cache-control "public,max-age=31536000,immutable"
+      - run: aws s3 sync dist "s3://$BUCKET" --exclude "assets/*" --cache-control "no-cache"
+      - run: aws s3 sync dist "s3://$BUCKET" --delete
