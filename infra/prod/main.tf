@@ -41,6 +41,8 @@ module "site" {
   # require approval and allow only the main branch.
   # The numbers are permanent GitHub IDs, so a new repo that reuses this name can't get in.
   github_subject = "repo:nataliemegumi@44064504/howflowcanyougo@1509385376:environment:production"
+
+  cloudfront_enabled = true
 }
 
 output "site" {
