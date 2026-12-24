@@ -45,8 +45,8 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5rem);
-  line-height: 1.06;
+  font-size: clamp(1.875rem, 1.6rem + 1.2vw, 2.5rem);
+  line-height: 1.1;
 }
 
 /* The heading font has no italic of its own, so this matches the site name */
@@ -126,8 +126,8 @@ main:focus {
 .site-name {
   color: var(--green);
   font-family: 'Instrument Serif', 'Times New Roman', serif;
-  font-size: 2rem;
-  line-height: 1.2;
+  font-size: clamp(2.25rem, 1.5rem + 4vw, 4rem);
+  line-height: 1.1;
 }
 
 nav ul {
