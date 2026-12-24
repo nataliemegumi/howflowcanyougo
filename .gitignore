@@ -1,1 +1,8 @@
 .DS_Store
+
+# Terraform: state can contain sensitive values, so it stays out of git
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
