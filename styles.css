@@ -126,22 +126,22 @@ section {
   padding: 2.5rem 0;
 }
 
-#classes {
+.tinted {
   background: var(--tint);
 }
 
-.class-list {
+.item-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.class-list li {
+.item-list li {
   padding: 1.25rem 0;
   border-top: 1px solid var(--border);
 }
 
-.class-list p {
+.item-list p {
   margin: 0;
 }
 
