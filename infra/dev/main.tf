@@ -42,6 +42,8 @@ module "site" {
   github_subject = "repo:nataliemegumi@44064504/howflowcanyougo@1509385376:ref:refs/heads/main"
 
   force_destroy = true
+
+  cloudfront_enabled = true
 }
 
 output "site" {
