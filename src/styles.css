@@ -45,7 +45,7 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(1.875rem, 1.6rem + 1.2vw, 2.5rem);
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
   line-height: 1.1;
 }
 
@@ -126,7 +126,7 @@ main:focus {
 .site-name {
   color: var(--green);
   font-family: 'Instrument Serif', 'Times New Roman', serif;
-  font-size: clamp(2.25rem, 1.5rem + 4vw, 4rem);
+  font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
   line-height: 1.1;
 }
 
