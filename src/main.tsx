@@ -15,3 +15,8 @@ const app = (
 // The built page already contains the HTML; the dev server starts empty.
 if (root.firstElementChild) hydrateRoot(root, app);
 else createRoot(root).render(app);
+
+// Lets the site open with no connection. Skipped in development, where it would hide changes.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(console.error);
+}
