@@ -30,11 +30,12 @@ test('every menu link goes to a section on the page', () => {
   }
 });
 
-test('links to Instagram and YouTube', () => {
+test('links to Instagram, YouTube and Spotify', () => {
   render(<App />);
   const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
   expect(href('Follow on Instagram')).toBe(site.instagram.url);
   expect(href('Follow on YouTube')).toBe(site.youtube.url);
+  expect(href('Listen on Spotify')).toBe(site.spotify.url);
 });
 
 test('has no accessibility problems that axe can detect', async () => {

@@ -22,6 +22,10 @@ export const site = {
     handle: '@howflowcanyougo',
     url: 'https://www.youtube.com/@howflowcanyougo',
   },
+  spotify: {
+    handle: '@howflowcanyougo',
+    url: 'https://open.spotify.com/user/uq32yver1yqwd2makkkzfwysw',
+  },
 };
 
 export const photos: { hero: Photo; portrait: Photo; gallery: Photo[] } = {
