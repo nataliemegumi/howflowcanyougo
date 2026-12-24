@@ -8,6 +8,9 @@ export function Footer() {
         <p>
           Instagram: <a href={site.instagram.url}>{site.instagram.handle}</a>
         </p>
+        <p>
+          YouTube: <a href={site.youtube.url}>{site.youtube.handle}</a>
+        </p>
       </div>
     </footer>
   );

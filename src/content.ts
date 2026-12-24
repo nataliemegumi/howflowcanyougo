@@ -19,6 +19,10 @@ export const site = {
     handle: '@howflowcanyougo',
     url: 'https://www.instagram.com/howflowcanyougo/',
   },
+  youtube: {
+    handle: '@howflowcanyougo',
+    url: 'https://www.youtube.com/@howflowcanyougo',
+  },
 };
 
 export const photos: { hero: Photo; portrait: Photo; gallery: Photo[] } = {
@@ -49,7 +53,7 @@ export const classes = [
   {
     name: 'Yoga Body Sculpt',
     when: 'Sundays at 10:15 AM',
-    where: 'Crunch Fitness - Pleasant Hills',
+    where: 'Crunch Fitness Pleasant Hills',
   },
 ];
 
