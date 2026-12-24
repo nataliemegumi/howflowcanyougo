@@ -6,3 +6,8 @@
 *.tfstate.*
 *.tfvars
 *.tfplan
+
+# Node: installed packages and build output
+node_modules/
+dist/
+dist-ssr/
