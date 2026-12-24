@@ -4,7 +4,9 @@ export function Hero() {
   return (
     <div className="hero wrap">
       <div>
-        <h1>Yoga with {site.teacher}</h1>
+        <h1>
+          <i>Flow</i> with {site.teacher}
+        </h1>
         <p className="tagline">{site.tagline}</p>
         <p className="actions">
           <a className="button" href={site.instagram.url}>

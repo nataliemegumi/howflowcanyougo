@@ -49,6 +49,13 @@ h1 {
   line-height: 1.06;
 }
 
+/* The heading font has no italic of its own, so this matches the site name */
+h1 i {
+  font-family: 'Instrument Serif', 'Times New Roman', serif;
+  font-size: 1.12em;
+  line-height: 1;
+}
+
 h2 {
   font-size: clamp(1.875rem, 1.5rem + 1.5vw, 2.625rem);
   line-height: 1.15;
