@@ -1,8 +1,8 @@
 const links = [
   { id: 'classes', label: 'Classes' },
+  { id: 'playlists', label: 'Playlists' },
   { id: 'about', label: 'About' },
   { id: 'training', label: 'Training' },
-  { id: 'playlists', label: 'Playlists' },
 ];
 
 export function Header() {

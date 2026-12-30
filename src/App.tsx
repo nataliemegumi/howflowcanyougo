@@ -16,9 +16,9 @@ export function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Schedule />
+        <Playlists />
         <About />
         <Training />
-        <Playlists />
       </main>
       <Footer />
     </>
