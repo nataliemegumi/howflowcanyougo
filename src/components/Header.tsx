@@ -2,7 +2,7 @@ const links = [
   { id: 'classes', label: 'Classes' },
   { id: 'playlists', label: 'Playlists' },
   { id: 'about', label: 'About' },
-  { id: 'training', label: 'Training' },
+  { id: 'certifications', label: 'Certifications' },
 ];
 
 export function Header() {

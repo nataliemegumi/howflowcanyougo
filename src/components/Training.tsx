@@ -2,9 +2,9 @@ import { training } from '../content';
 
 export function Training() {
   return (
-    <section id="training" className="tinted" aria-labelledby="training-heading">
+    <section id="certifications" className="tinted" aria-labelledby="certifications-heading">
       <div className="wrap">
-        <h2 id="training-heading">Training and certifications</h2>
+        <h2 id="certifications-heading">Certifications</h2>
         <ul className="plain-list training-grid">
           {training.map(({ title, from, details }) => (
             <li key={title}>
